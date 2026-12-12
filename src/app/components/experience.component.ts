@@ -12,7 +12,7 @@ import { PortfolioService } from '../services/portfolio.service';
         <div class="section-header">
           <span class="section-tag">Career Milestones</span>
           <h2 class="section-title">Work Experience & Education</h2>
-          <p class="section-description">A progression of senior leadership, enterprise deliveries, and engineering excellence.</p>
+          <p class="section-description">From intern to senior engineer: enterprise web applications for clients in Panama, Haiti, Jamaica and Pakistan.</p>
         </div>
 
         <div class="timeline">

@@ -58,7 +58,7 @@ import { PortfolioService } from '../services/portfolio.service';
               </div>
             </div>
 
-            <div class="contact-card glass-panel">
+            <div class="contact-card glass-panel" *ngIf="portfolioService.linkedInUrl()">
               <div class="contact-icon linkedin-icon">
                 <i class="fa-brands fa-linkedin"></i>
               </div>
@@ -73,12 +73,14 @@ import { PortfolioService } from '../services/portfolio.service';
             </div>
           </div>
 
-          <!-- Contact Form (Ready for Netlify / Formspree) -->
+          <!-- Contact Form (posts to the Formspree endpoint set in PortfolioService.formEndpoint) -->
           <div class="contact-form-wrap glass-panel">
             <h3>Send a Direct Message</h3>
             <p class="form-lead">Feel free to leave a note or inquire about my availability.</p>
 
-            <form (ngSubmit)="onSubmit()" #contactForm="ngForm" name="portfolio-contact" method="POST" data-netlify="true">
+            <form (ngSubmit)="onSubmit()" #contactForm="ngForm" name="portfolio-contact">
+              <!-- Honeypot: hidden from people, bots fill it in -->
+              <input type="text" name="_gotcha" [(ngModel)]="formData.honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
               <div class="form-group">
                 <label for="contact-name">Your Full Name <span class="required">*</span></label>
                 <div class="input-wrapper">
@@ -135,7 +137,8 @@ export class ContactComponent {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    honeypot: ''
   };
 
   readonly isSubmitting = signal<boolean>(false);
@@ -154,19 +157,41 @@ export class ContactComponent {
     });
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (!this.formData.name || !this.formData.email || !this.formData.message) return;
+    if (this.formData.honeypot) return; // bot
+
+    const endpoint = this.portfolioService.formEndpoint();
+    const email = this.portfolioService.email();
+
+    // Never claim success when nothing was sent.
+    if (!endpoint) {
+      this.isSuccess.set(false);
+      this.statusMessage.set(`The contact form isn't connected yet. Please email ${email} directly.`);
+      return;
+    }
 
     this.isSubmitting.set(true);
     this.statusMessage.set(null);
 
-    // Simulate sending / Handle Netlify
-    setTimeout(() => {
-      this.isSubmitting.set(false);
+    try {
+      const { honeypot, ...payload } = this.formData;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
       this.isSuccess.set(true);
-      this.statusMessage.set(`Thank you, ${this.formData.name}! Your message has been prepared. You can also reach Muhammad directly at ${this.portfolioService.email()}.`);
+      this.statusMessage.set(`Thank you, ${this.formData.name}! Your message was sent. I'll reply to ${this.formData.email} soon.`);
       this.toastTrigger.emit('Message sent successfully!');
-      this.formData = { name: '', email: '', subject: '', message: '' };
-    }, 1000);
+      this.formData = { name: '', email: '', subject: '', message: '', honeypot: '' };
+    } catch {
+      this.isSuccess.set(false);
+      this.statusMessage.set(`Sorry, your message could not be sent. Please email ${email} directly.`);
+    } finally {
+      this.isSubmitting.set(false);
+    }
   }
 }

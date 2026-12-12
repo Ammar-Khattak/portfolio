@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PortfolioService } from '../services/portfolio.service';
+import { DevMascotComponent } from './dev-mascot.component';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DevMascotComponent],
   template: `
     <section id="hero" class="hero-section">
       <div class="container hero-container">
@@ -37,10 +38,10 @@ import { PortfolioService } from '../services/portfolio.service';
               <i class="fa-regular fa-paper-plane"></i>
               <span>Get In Touch</span>
             </a>
-            <button (click)="portfolioService.openResumeModal()" class="btn btn-outline">
+            <a [href]="portfolioService.resumeUrl" download="Muhammad-Ammar-Ahmed-Resume.pdf" class="btn btn-outline">
               <i class="fa-solid fa-download"></i>
-              <span>Download CV</span>
-            </button>
+              <span>Download Resume</span>
+            </a>
           </div>
 
           <!-- Quick Contact Links -->
@@ -66,8 +67,9 @@ import { PortfolioService } from '../services/portfolio.service';
           <div class="avatar-card">
             <div class="avatar-glow"></div>
             <div class="avatar-orbit-ring"></div>
+            <app-dev-mascot></app-dev-mascot>
             <div class="avatar-img-wrap">
-              <img src="assets/avatar.jpg" [alt]="portfolioService.developerName()" class="avatar-img" width="400" height="400" loading="eager">
+              <img src="assets/avatar.webp" [alt]="portfolioService.developerName()" class="avatar-img" width="400" height="400" loading="eager">
             </div>
 
             <!-- Floating Tech Badges -->
