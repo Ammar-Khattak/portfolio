@@ -12,14 +12,17 @@ export class PortfolioService {
   readonly email = signal<string>('ammar5508@gmail.com');
   readonly phone = signal<string>('+923139890286');
   readonly location = signal<string>('Islamabad, Pakistan');
-  readonly linkedInUrl = signal<string>('https://linkedin.com');
+  /** LinkedIn profile URL. Empty hides the card on the contact section. */
+  /** Resume PDF served from src/assets. */
+  readonly resumeUrl = 'assets/Muhammad-Ammar-Ahmed-Resume.pdf';
+  readonly linkedInUrl = signal<string>('https://www.linkedin.com/in/muhammad-ammar-ahmed-30921812b/');
+  /** Formspree endpoint for the contact form. Empty shows an email fallback instead of a fake success. */
+  readonly formEndpoint = signal<string>('https://formspree.io/f/xzegeqyg');
 
   // --- Metrics ---
   readonly metrics = signal<Metric[]>([
     { value: 6, suffix: '+', label: 'Years of Engineering Experience' },
-    { value: 5, suffix: '+', label: 'Major Enterprise & Gov Systems' },
-    { value: 100, suffix: '%', label: 'Production Delivery Record' },
-    { value: 'Millions', label: 'Daily Telecom & Fintech Users' }
+    { value: 5, suffix: '+', label: 'Major Enterprise & Gov Systems' }
   ]);
 
   // --- Projects Data ---
@@ -27,120 +30,117 @@ export class PortfolioService {
     {
       id: 'amp',
       title: 'AMP — Panama Maritime Authority Certification System',
-      client: 'CROEM • Panama Canal Ecosystem',
+      client: 'CROEM • Panama Maritime Authority',
       category: 'maritime',
       badgeLabel: 'Maritime & Gov',
       badgeClass: 'maritime',
       role: 'Sr. Software Engineer (.NET Core & Angular)',
-      summary: 'A mission-critical enterprise portal built using ABP Boilerplate, .NET Core, and Angular. Empowers international maritime agents to seamlessly apply for, process, and obtain vessel certificates needed to transit through the world-famous Panama Canal.',
-      overview: 'The AMP platform is an enterprise-scale vessel certification and maritime compliance management system used by international shipping agents and Panama Canal authorities to clear vessels transiting one of the most critical waterways in the world.',
+      summary: 'A maritime certification platform built with ABP Boilerplate, ASP.NET Core and Angular. Agents apply for certificates for ships transiting the Panama Canal; inspectors verify compliance and issue the certified documents.',
+      overview: 'AMP is a regulation-compliant, end-to-end certification platform for the Panama Maritime Authority, used by 500–1,000+ agents, inspectors, technical officers and administrators. I work in a 6-person engineering team, coordinating asynchronously with Panama-based stakeholders across time zones.',
       features: [
-        'Streamlines global maritime vessel certification workflow',
-        'Ensures international maritime safety & regulatory compliance',
-        'Secure portal for instant document download & agent verification'
+        'Agent workflows: sign-up, client onboarding and certificate applications',
+        'Inspector workflows: review, compliance verification and certificate issuance',
+        'Resolved a critical Oracle database bottleneck to cut API response latency'
       ],
       architecture: [
-        'Architected with ABP Boilerplate Framework incorporating Domain-Driven Design (DDD) principles.',
-        'Built responsive Single Page Application (SPA) frontends in Angular with multi-language and document upload capabilities.',
-        'Designed performant .NET Core Web APIs handling vessel inspection checklists, regulatory workflows, and official digital certification issuance.',
-        'Optimized Microsoft SQL Server database layer to maintain strict audit trails for global maritime regulatory compliance.'
+        'Built the platform on ABP Boilerplate, ASP.NET Core and Angular.',
+        'Built agent-facing workflows so agents can sign up, onboard new clients and submit certificate applications for ships transiting the Panama Canal.',
+        'Developed inspector verification workflows so inspectors can review submitted applications, verify compliance and issue certified certificates.',
+        'Diagnosed and resolved a critical Oracle database bottleneck, reducing response latency across the certification workflow.',
+        'Collaborated in a 6-person team with Panama-based stakeholders across time zones to deliver a regulation-compliant, end-to-end platform.'
       ],
-      impact: 'Reduced processing bottlenecks by over 40%, streamlined worldwide vessel certificate applications, and provided instant digital verification for international shipping fleets.',
-      techStack: ['ABP Boilerplate', '.NET Core', 'Angular', 'TypeScript', 'SQL Server', 'REST APIs', 'Entity Framework Core']
+      impact: 'Used by 500–1,000+ agents, inspectors, technical officers and administrators; removed a critical database bottleneck that was slowing the certification workflow.',
+      techStack: ['ABP Boilerplate', 'ASP.NET Core', 'Angular', 'TypeScript', 'Oracle']
     },
     {
       id: 'digicel-haiti',
-      title: 'Digicel Haiti — Mobile Financial Services & Digital Wallet',
-      client: 'AKSA-SDS • West Indies Financial Ecosystem',
+      title: 'Digicel Haiti — Mobile Financial Services Admin Panel',
+      client: 'AKSA-SDS • Digicel Haiti',
       category: 'fintech',
       badgeLabel: 'Fintech & Wallet',
       badgeClass: 'fintech',
       role: 'Software Engineer (.NET Core & Angular)',
-      summary: 'Contributed to the development and enhancement of the digital wallet & mobile financial service (MFS) admin portal for Digicel Haiti, enabling seamless electronic transactions, money transfers, and merchant payments across the West Indies.',
-      overview: 'Digicel Haiti\'s digital wallet platform delivers vital financial inclusion to millions across the West Indies, enabling mobile money transfers, peer-to-peer payments, and merchant checkouts.',
+      summary: 'Enhanced the Admin Panel for Digicel Haiti, a mobile financial service and digital wallet provider, used by about 100 active admin users.',
+      overview: 'The Admin Panel gives finance-service administrators at Digicel Haiti, a mobile financial service and digital wallet provider, the tools to monitor and report on transactions. It supports about 100 active admin users.',
       features: [
-        'Engineered responsive, highly accessible Angular admin interface',
-        'Built high-throughput .NET Core Web APIs for transactional feeds',
-        'Optimized SQL stored procedures for rapid financial data retrieval'
+        'Web API improvement for transaction-log processing',
+        'Responsive Angular components for finance administrators',
+        'Stored procedures for faster data retrieval'
       ],
       architecture: [
-        'Enhanced the core Administrative Panel using Angular, providing internal compliance and operations teams with real-time transaction monitoring.',
-        'Engineered secure .NET Core Web APIs with high fault-tolerance to process transactional feeds.',
-        'Authored and fine-tuned complex SQL Stored Procedures to eliminate query deadlocks and drastically improve reporting speed under peak loads.',
-        'Enforced rigorous security and tokenization standards for sensitive financial account handling.'
+        'Engineered a Web API improvement for transaction-log processing, ensuring accurate, real-time reporting within the Admin Panel.',
+        'Designed and built responsive Angular frontend components, improving usability for finance-service administrators.',
+        'Optimized backend database interactions using stored procedures, improving data retrieval efficiency.'
       ],
-      impact: 'Enabled reliable real-time transaction reconciliation and supported high-velocity daily mobile wallet operations without downtime.',
-      techStack: ['.NET Core', 'Angular', 'C#', 'SQL Server', 'Stored Procedures', 'Fintech APIs', 'TypeScript']
+      impact: 'Accurate, real-time transaction reporting for about 100 active admin users, with a more usable interface and more efficient data retrieval.',
+      techStack: ['ASP.NET Core', 'Angular', 'C#', 'SQL Server', 'Stored Procedures', 'Web APIs']
     },
     {
       id: 'digicel-jamaica',
-      title: 'Digicel Jamaica — Core Operations Admin Suite',
-      client: 'AKSA-SDS • Caribbean Telecom Leader',
+      title: 'Digicel Jamaica — Admin Panel',
+      client: 'AKSA-SDS • Digicel Jamaica',
       category: 'telecom',
       badgeLabel: 'Telecom Operations',
       badgeClass: 'telecom',
       role: 'Software Engineer (.NET Core & Angular)',
-      summary: 'Key role in engineering the enterprise Admin Panel for Digicel Jamaica, the leading telecommunications network provider. Designed user-friendly frontends and robust backend interfaces to manage subscriber services and network operations.',
-      overview: 'Digicel Jamaica is the flagship telecommunications network across the Caribbean. This project encompassed the modernization and expansion of the internal administrative system powering subscriber lifecycle and service tier management.',
+      summary: 'Built and maintained the Admin Panel for Digicel Jamaica, a leading telecommunications provider, supporting about 100 admin users.',
+      overview: 'The Admin Panel is the internal administrative application used by about 100 admin users at Digicel Jamaica, a leading telecommunications provider. I built it and maintained it.',
       features: [
-        'Crafted intuitive Angular dashboards for high accessibility',
-        'Developed performant Web APIs connecting telecom middleware',
-        'Executed high-efficiency database queries for subscriber analytics'
+        'ASP.NET Core Web APIs for reliable, low-latency frontend–backend communication',
+        'Optimized stored procedures for query performance',
+        'Built and maintained for about 100 admin users'
       ],
       architecture: [
-        'Designed accessible, modular frontend components with Angular to simplify complex subscriber management screens.',
-        'Engineered RESTful Web APIs using .NET Core to connect frontend interfaces with legacy telecom billing and provisioning systems.',
-        'Optimized database interactions through indexed views and stored procedures in MS SQL Server.',
-        'Collaborated in Agile sprints to rapidly implement operational feature requests from Jamaican business leaders.'
+        'Built and maintained the Admin Panel, supporting about 100 admin users.',
+        'Developed Web APIs with ASP.NET Core to enable reliable, low-latency communication between the frontend and backend.',
+        'Implemented and optimized stored procedures, improving database query performance and data management.'
       ],
-      impact: 'Boosted support agent productivity, reduced customer provisioning lookup latency, and streamlined telecom plan administration.',
-      techStack: ['Angular', '.NET Core', 'Web APIs', 'C#', 'MS SQL Server', 'Stored Procedures', 'TypeScript']
+      impact: 'A maintained admin application for about 100 users, with faster database queries and reliable frontend–backend communication.',
+      techStack: ['ASP.NET Core', 'Angular', 'Web APIs', 'C#', 'SQL Server', 'Stored Procedures']
     },
     {
       id: 'paymax',
-      title: 'Zong Paymax — Mobile Financial Services Portal',
-      client: 'AKSA-SDS • China Mobile Pakistan (Zong)',
+      title: 'Zong Paymax — Mobile Financial Services Admin Panel',
+      client: 'AKSA-SDS • Zong (China Mobile Pakistan)',
       category: 'fintech',
       badgeLabel: 'Fintech & Payments',
       badgeClass: 'fintech',
       role: 'Jr. Software Engineer (.NET Core & Angular)',
-      summary: 'Developed the mission-critical Admin Panel for Paymax, the branchless banking and digital payments platform powered by Zong (China Mobile Pakistan), facilitating secure, high-concurrency electronic payments for millions of users.',
-      overview: 'Zong Paymax is a leading branchless banking and digital payments solution launched by China Mobile Pakistan, enabling cashless transactions, utility payments, and mobile remittances nationwide.',
+      summary: 'Contributed to Zong Paymax, a mobile financial service enabling secure digital payments across Pakistan, building Admin Panel features used by about 500 admin and normal users.',
+      overview: 'Zong Paymax is a mobile financial service enabling secure digital payments across Pakistan. I contributed to its Admin Panel, which supports about 500 admin and normal users.',
       features: [
-        'Frontend implementation with Angular and reactive components',
-        'Built secure REST APIs connecting payment processing gateways',
-        'High-performance stored procedures handling payment reconciliation'
+        'Angular features to monitor transaction logs',
+        'Security-key configuration and user account status management',
+        'ASP.NET Core Web APIs and stored procedures'
       ],
       architecture: [
-        'Spearheaded key admin panel modules in Angular for dispute resolution, merchant onboarding, and ledger review.',
-        'Developed resilient .NET Core Web APIs interfacing directly with national payment rails and internal core banking databases.',
-        'Constructed optimized SQL Stored Procedures for heavy transactional queries and automated daily settlement batches.'
+        'Designed and developed Admin Panel features in Angular so administrators can monitor transaction logs, configure security keys and manage user account status (active/inactive).',
+        'Built backend Web APIs in ASP.NET Core and implemented stored procedures for reliable, efficient database communication.'
       ],
-      impact: 'Provided seamless administrative oversight for millions of digital payment transactions across Pakistan with high reliability.',
-      techStack: ['ASP.NET Core', 'Angular', 'C#', 'SQL Server', 'Stored Procedures', 'Payment Gateways']
+      impact: 'Gave administrators tools for transaction-log monitoring, security-key configuration and account management in an Admin Panel supporting about 500 users.',
+      techStack: ['ASP.NET Core', 'Angular', 'C#', 'SQL Server', 'Stored Procedures', 'Web APIs']
     },
     {
       id: 'jazz-lms',
-      title: 'Jazz LMS — Enterprise Learning Management Portal',
-      client: 'AKSA-SDS • VEON Group (Jazz)',
+      title: 'Jazz LMS — Learning Management System Admin Panel',
+      client: 'AKSA-SDS • Jazz (VEON Group)',
       category: 'telecom',
       badgeLabel: 'Telecom LMS',
       badgeClass: 'telecom',
-      role: 'Junior Full Stack Developer',
-      summary: 'Built the administrative engine for Jazz LMS, supporting nationwide telecom employee training, corporate compliance modules, and interactive certifications across Pakistan\'s largest telecom provider.',
-      overview: 'Jazz LMS is a corporate enterprise learning management and compliance training portal deployed across thousands of employees at Pakistan\'s largest telecom provider.',
+      role: 'Jr. Software Engineer (.NET Core & Angular)',
+      summary: 'Built key sections of the Jazz Learning Management System Admin Panel with Angular 8 and ASP.NET Core 3.1, supporting about 50 admin and normal users.',
+      overview: 'Jazz LMS is a learning management system, and I built key sections of its Admin Panel, which supports about 50 admin and normal users.',
       features: [
-        'Modernized administrative portal using Angular 8 UI',
-        'Engineered .NET Core 3.1 Web APIs for curriculum delivery',
-        'Streamlined employee course tracking & reporting analytics'
+        'Angular 8 interfaces for system logs and key configuration',
+        'User status management (enable/disable, active/inactive)',
+        'ASP.NET Core 3.1 Web APIs'
       ],
       architecture: [
-        'Built responsive administrative views and course tracking modules using Angular 8.',
-        'Developed backend Web APIs with .NET Core 3.1 to serve course curricula, assessment engines, and certification verification.',
-        'Cooperated with QA and product teams to refine user workflows and ensure rapid page load times.'
+        'Developed frontend interfaces in Angular 8 so administrators can monitor system logs, configure keys and manage user status (enable/disable, active/inactive).',
+        'Created Web APIs using ASP.NET Core 3.1 to connect the frontend and backend systems.'
       ],
-      impact: 'Supported corporate employee training programs with seamless course delivery, real-time analytics, and completion tracking.',
-      techStack: ['Angular 8', '.NET Core 3.1', 'C#', 'SQL Server', 'SPAs', 'REST APIs']
+      impact: 'Delivered key sections of the admin tooling used by about 50 admin and normal users.',
+      techStack: ['Angular 8', 'ASP.NET Core 3.1', 'C#', 'SQL Server', 'Web APIs']
     }
   ]);
 
@@ -157,82 +157,79 @@ export class PortfolioService {
   // Selected project for modal dialog
   readonly activeModalProject = signal<Project | null>(null);
 
-  // Resume modal open state
-  readonly isResumeModalOpen = signal<boolean>(false);
-
   // --- Skills Data ---
   private readonly _skills = signal<SkillCard[]>([
     {
-      title: '.NET Core & C#',
+      title: 'ASP.NET Core & C#',
       category: 'backend',
-      level: 'Enterprise Expert',
-      description: 'Engineered robust Web APIs, microservices, and asynchronous background handlers with .NET 6/7/8 & ASP.NET Core.',
-      tags: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'REST APIs', 'Web APIs'],
+      level: 'Primary backend stack',
+      description: 'Web API design and microservices architecture; ASP.NET Core Web APIs built for reliable, low-latency frontend–backend communication.',
+      tags: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'ASP.NET Framework', 'REST APIs', 'Microservices'],
       icon: 'fa-solid fa-code',
       bgClass: 'dotnet-bg'
     },
     {
-      title: 'ABP Boilerplate & Microservices',
+      title: 'ABP Boilerplate',
       category: 'backend',
-      level: 'Production Proven',
-      description: 'Harnessing ABP Framework for multi-tenant, DDD-based enterprise web platforms and domain event orchestration.',
-      tags: ['ABP Framework', 'Domain Driven Design', 'Microservices', 'Multi-Tenancy'],
+      level: 'Used on AMP',
+      description: 'The Panama Maritime Authority platform is built on ABP Boilerplate with ASP.NET Core and Angular.',
+      tags: ['ABP Boilerplate', 'ASP.NET Core', 'Angular'],
       icon: 'fa-solid fa-layer-group',
       bgClass: 'abp-bg'
     },
     {
-      title: 'Angular Framework',
+      title: 'Angular',
       category: 'frontend',
-      level: 'Senior Specialist',
-      description: 'Architecting modular Single Page Applications (SPAs), reactive state management, custom directives, and interceptors.',
-      tags: ['Angular (v8+)', 'TypeScript', 'Angular Material', 'RxJS', 'Signals'],
+      level: 'Angular 8 and later',
+      description: 'Single Page Applications and Admin Panel interfaces for fintech, telecom and government clients.',
+      tags: ['Angular (8+)', 'Angular Material', 'TypeScript', 'SPA Development'],
       icon: 'fa-brands fa-angular',
       bgClass: 'angular-bg'
     },
     {
-      title: 'Modern Web UI & UX',
-      category: 'frontend',
-      level: 'Responsive & Accessible',
-      description: 'Crafting responsive, intuitive, and accessible user interfaces and interactive dashboards for telecom and fintech admins.',
-      tags: ['HTML5', 'CSS3 / SCSS', 'JavaScript (ES6+)', 'Flexbox / CSS Grid'],
-      icon: 'fa-brands fa-html5',
-      bgClass: 'ui-bg'
-    },
-    {
-      title: 'Microsoft SQL Server',
+      title: 'SQL Server & Oracle',
       category: 'database',
-      level: 'Advanced Query Tuning',
-      description: 'Optimizing relational database interactions, complex stored procedures, triggers, views, and index performance.',
-      tags: ['MS SQL Server', 'Stored Procedures', 'Query Optimization', 'Data Modeling'],
+      level: 'Stored procedures & query tuning',
+      description: 'Stored procedures and query optimization to improve data retrieval; diagnosed and resolved a critical Oracle bottleneck on AMP.',
+      tags: ['Microsoft SQL Server', 'Oracle', 'SQL', 'Stored Procedures', 'Query Optimization'],
       icon: 'fa-solid fa-database',
       bgClass: 'sql-bg'
     },
     {
       title: 'Entity Framework & LINQ',
       category: 'database',
-      level: 'ORM Master',
-      description: 'Writing performant LINQ queries, code-first migrations, projection queries, and transactional integrity guarantees.',
-      tags: ['EF Core', 'LINQ', 'Repository Pattern', 'Unit of Work'],
+      level: 'Data access',
+      description: 'Data access in ASP.NET Core applications with EF Core and LINQ.',
+      tags: ['Entity Framework Core', 'LINQ'],
       icon: 'fa-solid fa-network-wired',
       bgClass: 'orm-bg'
     },
     {
-      title: 'Azure DevOps & CI/CD',
+      title: 'Azure DevOps & Tooling',
       category: 'devops',
-      level: 'Production Operations',
-      description: 'Managing work items, automated build/release pipelines, continuous integration, and version control workflows.',
-      tags: ['Azure DevOps', 'Git & GitHub', 'CI/CD', 'Board Management'],
+      level: 'Delivery tooling',
+      description: 'Source control, CI/CD, and debugging and performance tuning.',
+      tags: ['Azure DevOps', 'Git', 'CI/CD', 'Debugging & Performance Tuning'],
       icon: 'fa-brands fa-microsoft',
       bgClass: 'devops-bg'
     },
     {
-      title: 'Agile Delivery & Code Quality',
+      title: 'Agile Delivery & Collaboration',
       category: 'devops',
-      level: 'Leadership & Mentorship',
-      description: 'Driving Scrum ceremonies, rigorous code reviews, automated unit testing, debugging, and continuous team mentoring.',
-      tags: ['Scrum & Agile', 'Code Reviews', 'Debugging', 'Problem Solving'],
+      level: 'Remote, hybrid & onsite',
+      description: 'Agile/Scrum delivery with code reviews, working with distributed, cross-timezone teams.',
+      tags: ['Agile/Scrum', 'Code Reviews', 'Design Patterns', 'Cross-Functional Collaboration'],
       icon: 'fa-solid fa-list-check',
       bgClass: 'agile-bg'
+    },
+    {
+      title: 'AI-Assisted Development',
+      category: 'devops',
+      level: 'Tools + personal projects',
+      description: 'GitHub Copilot, ChatGPT and Claude Code to accelerate coding, debugging and code reviews. Explored Hugging Face models and RAG (with chunking) in small personal learning projects.',
+      tags: ['GitHub Copilot', 'ChatGPT', 'Claude Code', 'Hugging Face', 'RAG'],
+      icon: 'fa-solid fa-robot',
+      bgClass: 'ui-bg'
     }
   ]);
 
@@ -247,50 +244,52 @@ export class PortfolioService {
   // --- Experience & Education Timeline ---
   readonly timeline = signal<TimelineItem[]>([
     {
-      role: 'Sr. Software Engineer (.NET Core & Angular)',
+      role: 'Senior Software Engineer (.NET Core & Angular)',
       company: 'CROEM • Islamabad, Pakistan',
       period: 'September 2023 – Present',
-      summary: 'Leading the engineering of international enterprise systems, notably the Panama Maritime Authority (AMP) platform.',
+      summary: 'Engineering AMP, the maritime certification platform for the Panama Maritime Authority, in a 6-person team.',
       bullets: [
-        'Architected and developed modular enterprise features using ABP Boilerplate, .NET Core, and Angular.',
-        'Enabled maritime agents worldwide to apply for, track, and download official certificates required for Panama Canal passage.',
-        'Streamlined the entire vessel certification pipeline, cutting processing delays and enforcing strict international maritime protocols.',
-        'Spearheaded code reviews, architectural standards, and automated deployment practices.'
+        'Engineered the platform with ABP Boilerplate, ASP.NET Core and Angular, used by 500–1,000+ agents, inspectors, technical officers and administrators.',
+        'Built agent workflows (sign-up, client onboarding, certificate applications for ships transiting the Panama Canal) and inspector workflows (review, compliance verification, certificate issuance).',
+        'Improved API performance by diagnosing and resolving a critical Oracle database bottleneck, reducing response latency across the certification workflow.',
+        'Coordinated asynchronously with Panama-based stakeholders across time zones to deliver a regulation-compliant, end-to-end platform.'
       ],
-      tech: ['ABP Boilerplate', '.NET Core', 'Angular', 'MS SQL Server', 'Entity Framework'],
+      tech: ['ABP Boilerplate', 'ASP.NET Core', 'Angular', 'Oracle'],
       icon: 'fa-solid fa-briefcase'
     },
     {
       role: 'Software Engineer (.NET Core & Angular)',
       company: 'AKSA-SDS • Islamabad, Pakistan',
       period: 'December 2022 – September 2023',
-      summary: 'Delivered large-scale admin panels and transactional microservices for international telecom and digital banking giants.',
+      summary: 'Admin Panels for two international telecom and mobile-financial-service clients.',
       bullets: [
-        'Digicel Haiti: Enhanced the digital wallet admin portal using Angular and .NET Core; developed secure REST Web APIs and tuned stored procedures for financial transactions.',
-        'Digicel Jamaica: Key contributor to the administrative portal for Jamaica\'s foremost telecom operator; improved interface usability, responsiveness, and database query efficiency.',
-        'Collaborated closely with multi-disciplinary, cross-functional squads to ensure alignment with fast-paced business requirements.'
+        'Digicel Haiti: enhanced the Admin Panel (about 100 active admin users); built a Web API improvement for transaction-log processing, responsive Angular components, and stored procedures that improved data retrieval.',
+        'Digicel Jamaica: built and maintained the Admin Panel (about 100 admin users); developed ASP.NET Core Web APIs for low-latency frontend–backend communication and optimized stored procedures.'
       ],
-      tech: ['.NET Core', 'Angular', 'C#', 'Stored Procedures', 'REST APIs'],
+      tech: ['ASP.NET Core', 'Angular', 'C#', 'Stored Procedures', 'Web APIs'],
       icon: 'fa-solid fa-code-branch'
     },
     {
       role: 'Jr. Software Engineer (.NET Core & Angular)',
       company: 'AKSA-SDS • Islamabad, Pakistan',
       period: 'March 2021 – November 2022',
-      summary: 'Engineered core modules for nationwide digital financial services and corporate learning management systems.',
+      summary: 'Admin Panel features and Web APIs for a mobile financial service and a learning management system.',
       bullets: [
-        'Zong Paymax: Designed and implemented admin panel workflows for mobile payments; developed .NET Core Web APIs and SQL stored procedures for transaction management.',
-        'Jazz LMS: Built intuitive frontend features using Angular 8 and integrated backend APIs via .NET Core 3.1.',
-        'Maintained high code quality and participated in rigorous bug triage and resolution cycles.'
+        'Zong Paymax: designed and developed Angular Admin Panel features (transaction-log monitoring, security-key configuration, user account status) for about 500 admin and normal users; built ASP.NET Core Web APIs and stored procedures.',
+        'Jazz LMS: built key sections of the Admin Panel (about 50 admin and normal users) with Angular 8 interfaces and ASP.NET Core 3.1 Web APIs.'
       ],
-      tech: ['.NET Core 3.1', 'Angular 8', 'SQL Server', 'ASP.NET Web APIs'],
+      tech: ['ASP.NET Core 3.1', 'Angular 8', 'Stored Procedures', 'Web APIs'],
       icon: 'fa-solid fa-terminal'
     },
     {
-      role: 'Software Engineering Intern',
+      role: 'Intern (.NET Core & Angular)',
       company: 'AKSA-SDS • Islamabad, Pakistan',
       period: 'December 2020 – March 2021',
-      summary: 'Gained intensive professional experience building enterprise Single Page Applications (SPAs) integrating Angular 8 with ASP.NET Core and SQL Server.',
+      summary: 'Hands-on experience with ASP.NET MVC and ASP.NET Core fundamentals.',
+      bullets: [
+        'Built backend APIs using ASP.NET Core.',
+        'Developed Single Page Applications with Angular 8 integrated with ASP.NET Core and SQL Server.'
+      ],
       tech: ['ASP.NET MVC', 'ASP.NET Core', 'Angular 8', 'SQL Server'],
       icon: 'fa-solid fa-graduation-cap'
     },
@@ -298,8 +297,8 @@ export class PortfolioService {
       role: 'Bachelor of Science in Software Engineering',
       company: 'International Islamic University • Islamabad, Pakistan',
       period: '2016 – 2020',
-      summary: 'Comprehensive degree curriculum covering Software Design & Architecture, Data Structures & Algorithms, Object-Oriented Analysis, Relational Database Management Systems, and Web Application Frameworks.',
-      tech: ['Data Structures', 'Algorithms', 'OOP', 'Database Design', 'Software Architecture'],
+      summary: 'Four-year BS in Software Engineering.',
+      tech: ['Software Engineering', 'Algorithm Design'],
       isEducation: true,
       icon: 'fa-solid fa-award'
     }
@@ -321,13 +320,5 @@ export class PortfolioService {
 
   closeProjectModal(): void {
     this.activeModalProject.set(null);
-  }
-
-  openResumeModal(): void {
-    this.isResumeModalOpen.set(true);
-  }
-
-  closeResumeModal(): void {
-    this.isResumeModalOpen.set(false);
   }
 }

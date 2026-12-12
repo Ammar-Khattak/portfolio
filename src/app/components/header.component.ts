@@ -35,11 +35,11 @@ import { PortfolioService } from '../services/portfolio.service';
             <i class="fa-solid fa-sun" *ngIf="themeService.currentTheme() === 'dark'"></i>
           </button>
 
-          <!-- Quick Resume Modal Button -->
-          <button (click)="portfolioService.openResumeModal()" class="btn btn-outline btn-sm">
+          <!-- Resume (real PDF) -->
+          <a [href]="portfolioService.resumeUrl" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
             <i class="fa-regular fa-file-lines"></i>
             <span>Resume</span>
-          </button>
+          </a>
 
           <!-- Mobile Toggle -->
           <button (click)="toggleMobileMenu()" class="icon-btn mobile-only" aria-label="Toggle mobile menu">

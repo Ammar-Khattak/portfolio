@@ -13,7 +13,7 @@ import { SkillCategory } from '../models/portfolio.model';
         <div class="section-header">
           <span class="section-tag">Technical Competencies</span>
           <h2 class="section-title">Skills & Technology Stack</h2>
-          <p class="section-description">A structured breakdown of my full-stack capabilities, frameworks, and engineering tools.</p>
+          <p class="section-description">The languages, frameworks and tools I work with.</p>
         </div>
 
         <!-- Skills Filter Tabs -->

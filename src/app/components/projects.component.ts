@@ -13,7 +13,7 @@ import { ProjectCategory } from '../models/portfolio.model';
         <div class="section-header">
           <span class="section-tag">Portfolio of Work</span>
           <h2 class="section-title">Enterprise & High-Impact Projects</h2>
-          <p class="section-description">Proven delivery across international maritime regulations, digital wallets, and nationwide telecom infrastructures.</p>
+          <p class="section-description">Enterprise web platforms delivered for maritime, fintech and telecom clients in Panama, Haiti, Jamaica and Pakistan.</p>
         </div>
 
         <!-- Project Filter Buttons -->

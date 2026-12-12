@@ -11,8 +11,8 @@ import { PortfolioService } from '../services/portfolio.service';
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Executive Summary</span>
-          <h2 class="section-title">Engineering Scalable, Resilient Solutions</h2>
-          <p class="section-description">A deep dive into my career objective, development philosophy, and core domain specializations.</p>
+          <h2 class="section-title">Enterprise Web Applications, Built End to End</h2>
+          <p class="section-description">Who I am, what I have built, and how I work.</p>
         </div>
 
         <div class="about-grid">
@@ -22,23 +22,27 @@ import { PortfolioService } from '../services/portfolio.service';
             </div>
             <h3>Who I Am</h3>
             <p>
-              I am <strong>Muhammad Ammar Ahmed</strong>, a results-driven <strong>Senior Software Engineer</strong> based in Islamabad, Pakistan, with over 6 years of hands-on expertise in architecting, developing, and deploying robust software solutions for challenging, high-concurrency environments.
+              I am <strong>Muhammad Ammar Ahmed</strong>, a <strong>Senior Full Stack .NET Core Developer</strong> based in Islamabad, Pakistan, with 6+ years of experience designing and building enterprise web applications with ASP.NET Core, Angular and Microsoft SQL Server.
             </p>
             <p>
-              My track record spans developing international maritime compliance portals (such as the <em>Panama Maritime Authority</em> application handling ships traversing the Panama Canal), nationwide digital wallets and financial services (<em>Zong Paymax, Digicel Haiti</em>), and high-volume telecom admin suites (<em>Digicel Jamaica, Jazz LMS</em>).
+              I have delivered fintech, telecom and government platforms for international clients across <em>Panama, Haiti and Jamaica</em>, supporting user bases from 50 to 1,000+, working with distributed, cross-timezone teams across the project lifecycle in remote, hybrid and onsite settings.
             </p>
             <div class="about-highlights-list">
               <div class="highlight-point">
                 <i class="fa-solid fa-circle-check"></i>
-                <span>Deep understanding of clean software architecture, SOLID principles & DDD.</span>
+                <span>Web API design and microservices architecture with ASP.NET Core.</span>
               </div>
               <div class="highlight-point">
                 <i class="fa-solid fa-circle-check"></i>
-                <span>Mastery over <strong>ABP Boilerplate</strong> framework for rapid enterprise modular development.</span>
+                <span>Production experience with the <strong>ABP Boilerplate</strong> framework on the Panama Maritime Authority platform.</span>
               </div>
               <div class="highlight-point">
                 <i class="fa-solid fa-circle-check"></i>
-                <span>Database tuning specialist: high-speed stored procedures, indexing, and LINQ optimization.</span>
+                <span>Database performance work: stored procedures, query optimization, and a critical Oracle bottleneck diagnosed and resolved on AMP.</span>
+              </div>
+              <div class="highlight-point">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>AI-assisted development with GitHub Copilot, ChatGPT and Claude Code to speed up coding, debugging and code reviews.</span>
               </div>
             </div>
           </div>
@@ -47,22 +51,22 @@ import { PortfolioService } from '../services/portfolio.service';
             <div class="about-card-icon">
               <i class="fa-solid fa-compass-drafting"></i>
             </div>
-            <h3>Core Engineering Principles</h3>
+            <h3>How I Work</h3>
             <div class="principles-grid">
               <div class="principle-box">
                 <div class="principle-header">
                   <i class="fa-solid fa-bolt"></i>
-                  <h4>Performance & Scale</h4>
+                  <h4>Web API Design</h4>
                 </div>
-                <p>Designing RESTful Web APIs and query execution paths that maintain low latency under heavy concurrent loads.</p>
+                <p>ASP.NET Core Web APIs built for reliable, low-latency communication between frontend and backend.</p>
               </div>
 
               <div class="principle-box">
                 <div class="principle-header">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  <h4>Security & Compliance</h4>
+                  <i class="fa-solid fa-database"></i>
+                  <h4>Database Performance</h4>
                 </div>
-                <p>Applying strict maritime and financial data security standards, token-based auth, and regulatory compliance.</p>
+                <p>Stored procedures and query optimization to improve data retrieval and query performance.</p>
               </div>
 
               <div class="principle-box">
@@ -70,7 +74,7 @@ import { PortfolioService } from '../services/portfolio.service';
                   <i class="fa-solid fa-cubes-stacked"></i>
                   <h4>Modular Architecture</h4>
                 </div>
-                <p>Decoupled multi-tier systems utilizing ABP Framework, domain-driven design, and reusable Angular components.</p>
+                <p>Microservices, the ABP Boilerplate framework and design patterns for maintainable enterprise applications.</p>
               </div>
 
               <div class="principle-box">
@@ -78,7 +82,7 @@ import { PortfolioService } from '../services/portfolio.service';
                   <i class="fa-solid fa-users-gear"></i>
                   <h4>Agile Collaboration</h4>
                 </div>
-                <p>Active participation in sprint ceremonies, rigorous code reviews, mentoring, and cross-functional synergy.</p>
+                <p>Agile/Scrum delivery and code reviews with distributed, cross-timezone teams.</p>
               </div>
             </div>
 

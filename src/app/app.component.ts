@@ -9,7 +9,6 @@ import { ExperienceComponent } from './components/experience.component';
 import { ContactComponent } from './components/contact.component';
 import { FooterComponent } from './components/footer.component';
 import { ProjectModalComponent } from './components/project-modal.component';
-import { ResumeModalComponent } from './components/resume-modal.component';
 import { PortfolioService } from './services/portfolio.service';
 
 @Component({
@@ -26,7 +25,6 @@ import { PortfolioService } from './services/portfolio.service';
     ContactComponent,
     FooterComponent,
     ProjectModalComponent,
-    ResumeModalComponent
   ],
   template: `
     <!-- Ambient Floating Glow Orbs -->
@@ -58,7 +56,6 @@ import { PortfolioService } from './services/portfolio.service';
 
     <!-- Modals -->
     <app-project-modal></app-project-modal>
-    <app-resume-modal></app-resume-modal>
 
     <!-- Floating Back to Top -->
     <button class="back-to-top" [class.hidden]="!showBackToTop()" (click)="scrollToTop()" aria-label="Back to top">
@@ -81,7 +78,6 @@ export class AppComponent {
   @HostListener('window:keydown.escape')
   onEscape(): void {
     this.portfolioService.closeProjectModal();
-    this.portfolioService.closeResumeModal();
   }
 
   onToast(message: string): void {
